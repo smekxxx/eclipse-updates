@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: eclipse-auth
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server/auth_server.py serve
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      # PostgreSQL connection string from Supabase (Session Pooler, sslmode=require).
+      # Never commit the real value; enter it in Render Dashboard -> Environment.
+      - key: DATABASE_URL
+        sync: false
+      # Optional email confirmation (Resend SMTP). Keep 0 until a sender domain
+      # is verified in Resend and SMTP_* variables are added in Render Dashboard:
+      # SMTP_HOST=smtp.resend.com, SMTP_PORT=587, SMTP_USER=resend,
+      # SMTP_PASSWORD=<Resend API key>, SMTP_FROM=noreply@your-verified-domain.
+      - key: REQUIRE_EMAIL_VERIFICATION
+        value: "0"
